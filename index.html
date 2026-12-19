@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлас: Новосибирская область</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>Атлас карт</h1>
+      <span class="topbar-sub">Новосибирская область</span>
+    </div>
+    <div class="zoom-controls" role="group" aria-label="Масштаб карты">
+      <button id="zoom-out" type="button" title="Уменьшить" aria-label="Уменьшить">−</button>
+      <button id="zoom-reset" type="button" title="Сбросить масштаб" aria-label="Сбросить масштаб">1:1</button>
+      <button id="zoom-in" type="button" title="Увеличить" aria-label="Увеличить">+</button>
+    </div>
+  </header>
+
+  <nav class="map-menu" aria-label="Список карт">
+    <!-- пункты меню строит main.js из maps/manifest.json -->
+    <p class="menu-loading">Загрузка списка карт…</p>
+  </nav>
+
+  <main class="map-viewport" id="viewport">
+    <div class="map-canvas" id="canvas"><!-- сюда вставляется SVG активной карты --></div>
+
+    <div class="map-missing" id="map-missing" hidden>
+      <h2>SVG этой карты пока не добавлен</h2>
+      <p>Экспортируйте карту из CorelDRAW в SVG
+      (Файл → Опубликовать в формате SVG), положите файл в папку
+      <code>app/maps/</code> и укажите его имя в
+      <code>maps/manifest.json</code>.</p>
+    </div>
+
+    <p class="map-hint" id="map-hint" hidden>Нажмите на условный знак на карте, чтобы открыть информацию о нём.</p>
+  </main>
+
+  <aside class="info-panel" id="info-panel" aria-label="Информация об объекте">
+    <button class="panel-close" id="panel-close" type="button" aria-label="Закрыть панель">×</button>
+    <div class="panel-body" id="panel-body"><!-- заполняется main.js --></div>
+  </aside>
+
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

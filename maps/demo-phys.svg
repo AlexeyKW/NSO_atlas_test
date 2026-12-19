@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" role="img" aria-label="Демонстрационная физическая карта">
+  <rect width="900" height="620" fill="#f2efe6"/>
+  <path d="M120 480 Q260 300 430 330 T780 260 L820 420 Q700 520 520 500 T120 480 Z"
+        fill="#d9e6d0" stroke="#7a9a6d" stroke-width="2"/>
+  <path d="M560 300 q40 -90 130 -70 q90 20 70 90 q-20 70 -100 60 q-80 -10 -100 -80 Z"
+        fill="#cfe0ee" stroke="#6d8db0" stroke-width="2"/>
+  <path d="M600 300 q30 -60 90 -45 q60 15 45 70 q-15 55 -75 48 q-60 -8 -60 -73 Z"
+        fill="#b9d2ea"/>
+  <g data-symbol="salair-ridge" aria-label="Салаирский кряж">
+    <path d="M180 460 l40 -55 35 30 40 -60 45 45 30 -35 45 55 Z"
+          fill="#b6ad92" stroke="#6f6650" stroke-width="2" stroke-linejoin="round"/>
+    <text x="245" y="430" font-family="PT Sans, sans-serif" font-size="16" fill="#4a4433">Салаирский кряж</text>
+  </g>
+  <g data-symbol="ob-river" aria-label="р. Обь">
+    <path d="M60 210 Q300 250 460 220 T880 180" fill="none" stroke="#5d87b8" stroke-width="9" stroke-linecap="round"/>
+    <text x="380" y="205" font-family="PT Sans, sans-serif" font-size="20" font-style="italic" fill="#3c6a9e">р. Обь</text>
+  </g>
+  <g data-symbol="novosibirsk" aria-label="Новосибирск">
+    <circle cx="470" cy="235" r="9" fill="#c04a3a"/>
+    <circle cx="470" cy="235" r="14" fill="none" stroke="#c04a3a" stroke-width="2"/>
+    <text x="490" y="228" font-family="PT Sans, sans-serif" font-size="16" fill="#7d2f23">Новосибирск</text>
+  </g>
+  <text x="450" y="580" text-anchor="middle" font-family="PT Serif, serif" font-size="14" fill="#8a8570">Демонстрационная заглушка — замените экспортом из CorelDRAW</text>
+</svg>
