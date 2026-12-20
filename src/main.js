@@ -13,6 +13,7 @@ let manifest = [];
 let symbolsDB = {};
 let currentMap = null;
 let zoom = 1;
+let loadSeq = 0; // защита от гонки: устаревшая загрузка не перезапишет новую
 
 init().catch(err => {
   menu.innerHTML = `<p class="menu-loading">Не удалось загрузить список карт: ${err.message}</p>`;
@@ -74,22 +75,78 @@ async function selectMap(id) {
     return;
   }
   missingBox.hidden = true;
+  const seq = ++loadSeq;
   try {
-    const r = await fetch(`./maps/${encodeURIComponent(m.file)}`);
-    if (!r.ok) throw new Error(String(r.status));
-    const text = await r.text();
-    // парсим как XML, чтобы отсечь битый файл
+    const text = await fetchWithProgress(`./maps/${encodeURIComponent(m.file)}`, (frac) => {
+      if (seq === loadSeq) showProgress(frac);
+    });
+    if (seq !== loadSeq) return; // пользователь уже переключил карту
+    showProgress(null, 'Обработка карты…');
+    await nextPaint();
     const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+    if (seq !== loadSeq) return;
     if (doc.querySelector('parsererror')) throw new Error('битый SVG');
     canvas.textContent = '';
     canvas.appendChild(document.importNode(doc.documentElement, true));
+    hideProgress();
     bindSymbols();
     hint.hidden = !canvas.querySelector('[data-symbol]');
   } catch {
+    if (seq !== loadSeq) return;
     canvas.textContent = '';
+    hideProgress();
     missingBox.hidden = false;
     hint.hidden = true;
   }
+}
+
+/* ---------- загрузка с прогрессом ---------- */
+async function fetchWithProgress(url, onProgress) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(String(r.status));
+  const total = Number(r.headers.get('Content-Length')) || 0;
+  if (!r.body || !r.body.getReader) { onProgress(-1); return r.text(); }
+  const reader = r.body.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    text += decoder.decode(value, { stream: true });
+    received += value.length;
+    onProgress(total ? received / total : -1);
+  }
+  text += decoder.decode();
+  return text;
+}
+
+function showProgress(frac, label) {
+  const box = document.getElementById('map-progress');
+  const fill = document.getElementById('mp-fill');
+  const pct = document.getElementById('mp-percent');
+  const lbl = document.getElementById('mp-label');
+  box.hidden = false;
+  if (typeof frac === 'number' && frac >= 0) {
+    box.classList.remove('indeterminate');
+    const p = Math.min(100, Math.round(frac * 100));
+    fill.style.width = p + '%';
+    pct.textContent = p + '%';
+    lbl.textContent = label || 'Загрузка карты…';
+  } else {
+    box.classList.add('indeterminate');
+    pct.textContent = '';
+    lbl.textContent = label || 'Загрузка карты…';
+  }
+}
+
+function hideProgress() {
+  document.getElementById('map-progress').hidden = true;
+  document.getElementById('map-progress').classList.remove('indeterminate');
+}
+
+function nextPaint() {
+  return new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
 }
 
 /* ---------- кликабельные знаки ---------- */

@@ -30,8 +30,10 @@ http.createServer((req, res) => {
     const file = path.normalize(path.join(ROOT, urlPath));
     if (!file.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end('not found'); return; }
+    const stat = fs.statSync(file);
     res.writeHead(200, {
       'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
+      'Content-Length': stat.size,
       'Cache-Control': 'no-cache',
     });
     fs.createReadStream(file).pipe(res);
